@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -9,6 +11,7 @@ import { ActivitiesModule } from './observability/activities/activities.module';
 import { MonitoringModule } from './observability/monitoring/monitoring.module';
 import { HealthModule } from './observability/health/health.module';
 import { StatsModule } from './observability/stats/stats.module';
+import { ResourcesModule } from './observability/resources/resources.module';
 
 import { ProductCategoriesModule } from './product-categories/product-categories.module';
 import { BrandsModule } from './brands/brands.module';
@@ -46,6 +49,9 @@ import { SettingsModule } from './settings/settings.module';
     StatsModule,
     ActivitiesModule,
     MonitoringModule,
+    ResourcesModule,
   ],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
