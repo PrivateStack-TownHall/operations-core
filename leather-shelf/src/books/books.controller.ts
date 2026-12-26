@@ -74,7 +74,7 @@ export class BooksController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Book', description: 'Admin only' })
   @ApiBody({ type: UpdateBookDto })
-  @SwaggerSuccess({ message: 'Book updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Book updated successfully', data: {} })
   @SwaggerNotFound('Book not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update book')

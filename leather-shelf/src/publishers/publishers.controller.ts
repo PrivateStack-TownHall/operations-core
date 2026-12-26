@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class PublisherDto {
@@ -69,7 +70,7 @@ export class PublishersController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Publisher', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Publisher created successfully', data: {} })
+  @SwaggerCreated({ message: 'Publisher created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create publisher')
   create(@Body() dto: PublisherDto) {
@@ -81,7 +82,7 @@ export class PublishersController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Publisher', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Publisher updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Publisher updated successfully', data: {} })
   @SwaggerNotFound('Publisher not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update publisher')

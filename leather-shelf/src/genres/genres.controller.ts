@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class GenreDto {
@@ -61,7 +62,7 @@ export class GenresController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Genre', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Genre created successfully', data: {} })
+  @SwaggerCreated({ message: 'Genre created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create genre')
   create(@Body() dto: GenreDto) {
@@ -73,7 +74,7 @@ export class GenresController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Genre', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Genre updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Genre updated successfully', data: {} })
   @SwaggerNotFound('Genre not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update genre')

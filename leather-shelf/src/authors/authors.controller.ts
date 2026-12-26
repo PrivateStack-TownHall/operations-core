@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class AuthorDto {
@@ -71,7 +72,7 @@ export class AuthorsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Author', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Author created successfully', data: {} })
+  @SwaggerCreated({ message: 'Author created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create author')
   create(@Body() dto: AuthorDto) {
@@ -83,7 +84,7 @@ export class AuthorsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Author', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Author updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Author updated successfully', data: {} })
   @SwaggerNotFound('Author not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update author')
