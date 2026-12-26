@@ -51,7 +51,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Login User' })
   @ApiBody({ type: LoginDto })
-  @SwaggerCreated({
+  @SwaggerSuccess({
     message: 'Login success',
     accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.xxx.xxx',
     data: {

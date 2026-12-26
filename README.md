@@ -6,11 +6,11 @@ Kumpulan 5 aplikasi backend API independen yang berbagi **1 database Neon Postgr
 
 | App | Deskripsi | Port default | Admin default |
 |---|---|---|---|
-| `pineapple-stack/` | Forum diskusi | 3001 | admin@pineapplestack.com |
-| `codigram/` | Media sosial | 3002 | admin@codigram.com |
-| `m-ployee/` | Sistem informasi HR | 3003 | admin@mployee.com |
-| `leather-shelf/` | Manajemen perpustakaan | 3004 | admin@leathershelf.com |
-| `waretrack/` | Manajemen inventori gudang | 3005 | admin@waretrack.com |
+| `pineapple-stack/` | Forum diskusi | 3000 | admin@pineapplestack.com |
+| `codigram/` | Media sosial | 3000 | admin@codigram.com |
+| `m-ployee/` | Sistem informasi HR | 3000 | admin@mployee.com |
+| `leather-shelf/` | Manajemen perpustakaan | 3000 | admin@leathershelf.com |
+| `waretrack/` | Manajemen inventori gudang | 3000 | admin@waretrack.com |
 
 Semua user seed pakai password **`123`**.
 
