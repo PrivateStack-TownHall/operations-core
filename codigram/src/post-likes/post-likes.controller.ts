@@ -1,4 +1,12 @@
-import { Controller, Post, Param, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Param,
+  Req,
+  UseGuards,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { PostLikesService } from './post-likes.service';
@@ -16,6 +24,7 @@ export class PostLikesController {
   constructor(private readonly postLikesService: PostLikesService) {}
 
   @Post(':id/like')
+  @HttpCode(HttpStatus.OK)
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Toggle Like on Post' })

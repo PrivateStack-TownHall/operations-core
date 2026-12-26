@@ -66,7 +66,7 @@ export class PostCategoriesController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Post Category', description: 'Admin only' })
   @ApiBody({ type: UpdatePostCategoryDto })
-  @SwaggerSuccess({ message: 'Category updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Category updated successfully', data: {} })
   @SwaggerNotFound('Category not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update category')

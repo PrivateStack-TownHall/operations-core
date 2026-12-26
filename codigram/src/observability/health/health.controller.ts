@@ -20,6 +20,7 @@ export class HealthController {
   @SwaggerSuccess({
     success: true,
     status: 'UP',
+    application: 'Codigram',
     database: 'CONNECTED',
     version: '1.0.0',
     timestamp: '2026-08-30T00:00:00.000Z',

@@ -67,7 +67,7 @@ export class PostsController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Post', description: 'Owner or admin only' })
   @ApiBody({ type: UpdatePostDto })
-  @SwaggerSuccess({ message: 'Post updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Post updated successfully', data: {} })
   @SwaggerNotFound('Post not found')
   @SwaggerForbidden('You can only update your own post')
   update(
