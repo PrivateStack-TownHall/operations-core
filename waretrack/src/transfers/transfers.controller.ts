@@ -38,6 +38,7 @@ export class TransfersController {
   @ApiOperation({ summary: 'Get All Transfers' })
   @SwaggerSuccess({ data: [] })
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findAll() {
     return this.service.findAll();
   }
@@ -47,6 +48,7 @@ export class TransfersController {
   @SwaggerSuccess({ data: {} })
   @SwaggerNotFound('Transfer not found')
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findOne(@Param('id') id: string) {
     return this.service.findOne(id);
   }
@@ -61,6 +63,7 @@ export class TransfersController {
   @SwaggerBadRequest()
   @SwaggerConflict('Transfer code already exists')
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   create(@Body() dto: CreateTransferDto) {
     return this.service.create(dto);
   }
@@ -74,10 +77,11 @@ export class TransfersController {
       'Admin only. Setting COMPLETED actually moves the stock between warehouses.',
   })
   @ApiBody({ type: UpdateTransferStatusDto })
-  @SwaggerSuccess({ message: 'Transfer status updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Transfer status updated successfully', data: {} })
   @SwaggerBadRequest('Insufficient stock for product in source warehouse')
   @SwaggerNotFound('Transfer not found')
   @SwaggerForbidden('Only admin can update transfer status')
+  @SwaggerUnauthorized()
   updateStatus(@Param('id') id: string, @Body() dto: UpdateTransferStatusDto) {
     return this.service.updateStatus(id, dto);
   }

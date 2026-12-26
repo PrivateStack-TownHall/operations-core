@@ -28,6 +28,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class CategoryDto {
@@ -71,7 +72,7 @@ export class ProductCategoriesController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Category', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Category created successfully', data: {} })
+  @SwaggerCreated({ message: 'Category created successfully', data: {} })
   @SwaggerConflict('Category code already exists')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create category')

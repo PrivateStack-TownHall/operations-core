@@ -15,6 +15,7 @@ import {
   ApiProperty,
   ApiPropertyOptional,
   ApiTags,
+  ApiQuery,
 } from '@nestjs/swagger';
 import {
   IsInt,
@@ -36,6 +37,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class LocationDto {
@@ -59,6 +61,7 @@ export class WarehouseLocationsController {
   constructor(private readonly service: WarehouseLocationsService) {}
 
   @Get()
+  @ApiQuery({ name: 'warehouseId', required: false, type: String, description: 'Filter warehouse locations by warehouse ID' })
   @ApiOperation({
     summary: 'Get All Locations',
     description: 'Filter by ?warehouseId=',
@@ -81,7 +84,7 @@ export class WarehouseLocationsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Location', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Location created successfully', data: {} })
+  @SwaggerCreated({ message: 'Location created successfully', data: {} })
   @SwaggerConflict('Location code already exists')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create location')

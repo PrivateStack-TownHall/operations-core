@@ -38,6 +38,7 @@ export class PurchasesController {
   @ApiOperation({ summary: 'Get All Purchases' })
   @SwaggerSuccess({ data: [] })
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findAll() {
     return this.service.findAll();
   }
@@ -47,6 +48,7 @@ export class PurchasesController {
   @SwaggerSuccess({ data: {} })
   @SwaggerNotFound('Purchase not found')
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findOne(@Param('id') id: string) {
     return this.service.findOne(id);
   }
@@ -61,6 +63,7 @@ export class PurchasesController {
   @SwaggerBadRequest()
   @SwaggerConflict('Invoice number already exists')
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   create(@Body() dto: CreatePurchaseDto) {
     return this.service.create(dto);
   }
@@ -73,12 +76,13 @@ export class PurchasesController {
     description: 'Admin only',
   })
   @ApiBody({ type: UpdatePurchaseStatusDto })
-  @SwaggerSuccess({ message: 'Purchase status updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Purchase status updated successfully', data: {} })
   @SwaggerBadRequest(
     'Purchase already completed/cancelled, cannot change status',
   )
   @SwaggerNotFound('Purchase not found')
   @SwaggerForbidden('Only admin can update purchase status')
+  @SwaggerUnauthorized()
   updateStatus(@Param('id') id: string, @Body() dto: UpdatePurchaseStatusDto) {
     return this.service.updateStatus(id, dto);
   }

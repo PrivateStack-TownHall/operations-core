@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class SupplierDto {
@@ -76,7 +77,7 @@ export class SuppliersController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Supplier', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Supplier created successfully', data: {} })
+  @SwaggerCreated({ message: 'Supplier created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create supplier')
   create(@Body() dto: SupplierDto) {
@@ -88,7 +89,7 @@ export class SuppliersController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Supplier', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Supplier updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Supplier updated successfully', data: {} })
   @SwaggerNotFound('Supplier not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update supplier')

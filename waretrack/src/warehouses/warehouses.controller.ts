@@ -28,6 +28,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class WarehouseDto {
@@ -77,7 +78,7 @@ export class WarehousesController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Warehouse', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Warehouse created successfully', data: {} })
+  @SwaggerCreated({ message: 'Warehouse created successfully', data: {} })
   @SwaggerConflict('Warehouse code already exists')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create warehouse')

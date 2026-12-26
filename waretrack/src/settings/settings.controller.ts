@@ -25,6 +25,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class SettingsDto {
@@ -88,7 +89,7 @@ export class SettingsController {
     description:
       'Admin only - creates or overwrites the single settings record',
   })
-  @SwaggerSuccess({ message: 'Settings created successfully', data: {} })
+  @SwaggerCreated({ message: 'Settings created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create settings')
   create(@Body() dto: SettingsDto) {
@@ -97,7 +98,7 @@ export class SettingsController {
 
   @Patch()
   @ApiOperation({ summary: 'Update Settings', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Settings updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Settings updated successfully', data: {} })
   @SwaggerNotFound('Settings not initialized yet')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update settings')

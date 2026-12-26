@@ -74,7 +74,7 @@ export class ProductsController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Product', description: 'Admin only' })
   @ApiBody({ type: UpdateProductDto })
-  @SwaggerSuccess({ message: 'Product updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Product updated successfully', data: {} })
   @SwaggerNotFound('Product not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update product')

@@ -8,7 +8,13 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiTags,
+  ApiQuery,
+} from '@nestjs/swagger';
 
 import { StocksService } from './stocks.service';
 import { CreateStockDto } from './dto/create-stock.dto';
@@ -23,6 +29,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerForbidden,
 } from '../common/swagger/swagger-response';
 
 @ApiTags('Stocks')
@@ -34,11 +41,15 @@ export class StocksController {
   constructor(private readonly service: StocksService) {}
 
   @Get()
+  @ApiQuery({ name: 'warehouseId', required: false, type: String, description: 'Filter stocks by warehouse ID' })
+  @ApiQuery({ name: 'productId', required: false, type: String, description: 'Filter stocks by product ID' })
   @ApiOperation({
     summary: 'Get All Stocks',
     description: 'Filter by ?warehouseId= & ?productId=',
   })
   @SwaggerSuccess({ data: [] })
+  @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findAll(
     @Query('warehouseId') warehouseId?: string,
     @Query('productId') productId?: string,
@@ -53,6 +64,8 @@ export class StocksController {
   })
   @SwaggerSuccess({ data: {} })
   @SwaggerNotFound('Stock not found')
+  @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findOne(@Param('id') id: string) {
     return this.service.findOne(id);
   }
@@ -62,6 +75,7 @@ export class StocksController {
   @ApiBody({ type: CreateStockDto })
   @SwaggerCreated({ message: 'Stock record created successfully', data: {} })
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   create(@Body() dto: CreateStockDto) {
     return this.service.create(dto);
   }
@@ -72,10 +86,11 @@ export class StocksController {
     description: 'Creates a Movement record automatically',
   })
   @ApiBody({ type: AdjustStockDto })
-  @SwaggerSuccess({ message: 'Stock adjusted successfully', data: {} })
+  @SwaggerCreated({ message: 'Stock adjusted successfully', data: {} })
   @SwaggerBadRequest('Resulting stock quantity cannot be negative')
   @SwaggerUnauthorized()
   @SwaggerNotFound('Stock not found')
+  @SwaggerForbidden()
   adjust(@Param('id') id: string, @Body() dto: AdjustStockDto) {
     return this.service.adjust(id, dto);
   }

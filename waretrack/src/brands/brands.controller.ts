@@ -28,6 +28,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class BrandDto {
@@ -64,7 +65,7 @@ export class BrandsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Brand', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Brand created successfully', data: {} })
+  @SwaggerCreated({ message: 'Brand created successfully', data: {} })
   @SwaggerConflict('Brand name already exists')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create brand')
@@ -77,7 +78,7 @@ export class BrandsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Brand', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Brand updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Brand updated successfully', data: {} })
   @SwaggerNotFound('Brand not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update brand')

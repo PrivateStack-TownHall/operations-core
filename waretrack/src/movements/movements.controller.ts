@@ -1,5 +1,10 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiTags,
+  ApiQuery,
+} from '@nestjs/swagger';
 
 import { MovementsService } from './movements.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -9,6 +14,7 @@ import { Role } from '../common/enums/role.enum';
 import {
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerForbidden,
 } from '../common/swagger/swagger-response';
 
 @ApiTags('Movements')
@@ -20,12 +26,14 @@ export class MovementsController {
   constructor(private readonly service: MovementsService) {}
 
   @Get()
+  @ApiQuery({ name: 'stockId', required: false, type: String, description: 'Filter movements by stock ID' })
   @ApiOperation({
     summary: 'Get All Movements',
     description: 'Audit trail of stock changes - filter by ?stockId=',
   })
   @SwaggerSuccess({ data: [] })
   @SwaggerUnauthorized()
+  @SwaggerForbidden()
   findAll(@Query('stockId') stockId?: string) {
     return this.service.findAll(stockId);
   }
