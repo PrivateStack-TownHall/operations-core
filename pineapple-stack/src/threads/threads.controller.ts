@@ -70,7 +70,7 @@ export class ThreadsController {
     description: 'Owner or admin only',
   })
   @ApiBody({ type: UpdateThreadDto })
-  @SwaggerSuccess({ message: 'Thread updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Thread updated successfully', data: {} })
   @SwaggerNotFound('Thread not found')
   @SwaggerForbidden('You can only update your own thread')
   update(

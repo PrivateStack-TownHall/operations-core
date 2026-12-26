@@ -1,4 +1,12 @@
-import { Controller, Post, Param, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Param,
+  Req,
+  UseGuards,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { ThreadLikesService } from './thread-likes.service';
@@ -16,6 +24,7 @@ export class ThreadLikesController {
   constructor(private readonly threadLikesService: ThreadLikesService) {}
 
   @Post(':id/like')
+  @HttpCode(HttpStatus.OK)
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Toggle Like on Thread' })

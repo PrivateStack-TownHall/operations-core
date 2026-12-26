@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Param, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Param,
+  Req,
+  UseGuards,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { ThreadStarsService } from './thread-stars.service';
@@ -16,6 +25,7 @@ export class ThreadStarsController {
   constructor(private readonly threadStarsService: ThreadStarsService) {}
 
   @Post(':id/star')
+  @HttpCode(HttpStatus.OK)
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Toggle Star on Thread' })
