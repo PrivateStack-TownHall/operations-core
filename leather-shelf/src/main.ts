@@ -5,8 +5,11 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { resolveDatabaseUrl } from './common/database/resolve-database-url';
 
 async function bootstrap() {
+  await resolveDatabaseUrl();
+
   const app = await NestFactory.create(AppModule);
 
   app.enableCors();
@@ -28,7 +31,12 @@ async function bootstrap() {
       'Library management platform - bagian dari Operations Core. Author, Publisher, Genre, Book, Review, plus audit log.',
     )
     .setVersion('1.0')
-    .addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' })
+    .addBearerAuth({
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+      description: 'Enter the JWT access token returned by /auth/login',
+    })
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
