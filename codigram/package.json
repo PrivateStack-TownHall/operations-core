@@ -17,9 +17,15 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "db:seed": "ts-node prisma/seed.ts",
+    "db:seed": "node --env-file-if-exists=.env scripts/with-db-fallback.mjs npx ts-node prisma/seed.ts",
     "postinstall": "prisma generate",
-    "migrate:deploy": "prisma migrate deploy"
+    "migrate:deploy": "prisma migrate deploy",
+    "db:create": "node --env-file-if-exists=.env scripts/create-database.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "node --env-file-if-exists=.env scripts/with-db-fallback.mjs npx prisma migrate dev",
+    "db:migrate:deploy": "node --env-file-if-exists=.env scripts/with-db-fallback.mjs npx prisma migrate deploy",
+    "db:studio": "node --env-file-if-exists=.env scripts/with-db-fallback.mjs npx prisma studio",
+    "db:reset": "node --env-file-if-exists=.env scripts/with-db-fallback.mjs npx prisma migrate reset --force"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -39,7 +45,8 @@
     "prisma": "6",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "pg": "^8.16.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
