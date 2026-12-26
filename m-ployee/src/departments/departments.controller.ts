@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class DepartmentDto {
@@ -67,7 +68,7 @@ export class DepartmentsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Department', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Department created successfully', data: {} })
+  @SwaggerCreated({ message: 'Department created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create department')
   create(@Body() dto: DepartmentDto) {
@@ -79,7 +80,7 @@ export class DepartmentsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Department', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Department updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Department updated successfully', data: {} })
   @SwaggerNotFound('Department not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update department')

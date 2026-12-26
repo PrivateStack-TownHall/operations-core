@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class JobDto {
@@ -69,7 +70,7 @@ export class JobsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Job', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Job created successfully', data: {} })
+  @SwaggerCreated({ message: 'Job created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create job')
   create(@Body() dto: JobDto) {
@@ -81,7 +82,7 @@ export class JobsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Job', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Job updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Job updated successfully', data: {} })
   @SwaggerNotFound('Job not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update job')

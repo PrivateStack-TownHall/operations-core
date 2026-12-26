@@ -15,6 +15,7 @@ import {
   ApiProperty,
   ApiPropertyOptional,
   ApiTags,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
 
@@ -28,6 +29,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class LocationDto {
@@ -60,6 +62,7 @@ export class LocationsController {
   constructor(private readonly locationsService: LocationsService) {}
 
   @Get()
+  @ApiQuery({ name: 'countryId', required: false, type: String, description: 'Filter locations by country ID' })
   @ApiOperation({
     summary: 'Get All Locations',
     description: 'Filter by ?countryId=',
@@ -82,7 +85,7 @@ export class LocationsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Location', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Location created successfully', data: {} })
+  @SwaggerCreated({ message: 'Location created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create location')
   create(@Body() dto: LocationDto) {
@@ -94,7 +97,7 @@ export class LocationsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Location', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Location updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Location updated successfully', data: {} })
   @SwaggerNotFound('Location not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update location')

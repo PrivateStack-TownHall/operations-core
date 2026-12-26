@@ -22,6 +22,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class RegionDto {
@@ -63,7 +64,7 @@ export class RegionsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Region', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Region created successfully', data: {} })
+  @SwaggerCreated({ message: 'Region created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create region')
   create(@Body() dto: RegionDto) {
@@ -75,7 +76,7 @@ export class RegionsController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Region', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Region updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Region updated successfully', data: {} })
   @SwaggerNotFound('Region not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update region')

@@ -27,6 +27,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 @ApiTags('Employee Profiles')
@@ -69,7 +70,7 @@ export class EmployeeProfilesController {
     description: 'Admin only - attach HR data to a registered user',
   })
   @ApiBody({ type: CreateEmployeeProfileDto })
-  @SwaggerSuccess({
+  @SwaggerCreated({
     message: 'Employee profile created successfully',
     data: {},
   })

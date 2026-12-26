@@ -35,6 +35,7 @@ export class DependentsController {
   @Get('employee-profiles/:employeeId/dependents')
   @ApiOperation({ summary: 'Get Dependents of an Employee' })
   @SwaggerSuccess({ data: [] })
+  @SwaggerUnauthorized()
   findByEmployee(@Param('employeeId') employeeId: string) {
     return this.dependentsService.findByEmployee(employeeId);
   }
@@ -66,6 +67,7 @@ export class DependentsController {
   @SwaggerSuccess({ message: 'Dependent updated successfully', data: {} })
   @SwaggerNotFound('Dependent not found')
   @SwaggerForbidden('You can only update your own dependents')
+  @SwaggerUnauthorized()
   update(
     @Param('id') id: string,
     @Req() req: AuthRequest,
@@ -87,6 +89,7 @@ export class DependentsController {
   @SwaggerSuccess({ message: 'Dependent deleted successfully' })
   @SwaggerNotFound('Dependent not found')
   @SwaggerForbidden('You can only delete your own dependents')
+  @SwaggerUnauthorized()
   remove(@Param('id') id: string, @Req() req: AuthRequest) {
     return this.dependentsService.remove(
       id,

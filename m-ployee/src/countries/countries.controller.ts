@@ -15,6 +15,7 @@ import {
   ApiProperty,
   ApiPropertyOptional,
   ApiTags,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
 
@@ -28,6 +29,7 @@ import {
   SwaggerNotFound,
   SwaggerSuccess,
   SwaggerUnauthorized,
+  SwaggerCreated,
 } from '../common/swagger/swagger-response';
 
 class CountryDto {
@@ -49,6 +51,7 @@ export class CountriesController {
   constructor(private readonly countriesService: CountriesService) {}
 
   @Get()
+  @ApiQuery({ name: 'regionId', required: false, type: String, description: 'Filter countries by region ID' })
   @ApiOperation({
     summary: 'Get All Countries',
     description: 'Filter by ?regionId=',
@@ -71,7 +74,7 @@ export class CountriesController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create Country', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Country created successfully', data: {} })
+  @SwaggerCreated({ message: 'Country created successfully', data: {} })
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can create country')
   create(@Body() dto: CountryDto) {
@@ -83,7 +86,7 @@ export class CountriesController {
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update Country', description: 'Admin only' })
-  @SwaggerSuccess({ message: 'Country updated successfully', data: {} })
+  @SwaggerCreated({ message: 'Country updated successfully', data: {} })
   @SwaggerNotFound('Country not found')
   @SwaggerUnauthorized()
   @SwaggerForbidden('Only admin can update country')
