@@ -15,6 +15,7 @@ export async function seedNotifications(prisma: any, users: any[], threads: any[
 
     const notification = await prisma.notification.create({
       data: {
+        appType: 'PINEAPPLE',
         recipientId: recipient.id,
         actorId: actor.id,
         type: notifData[i].type,
